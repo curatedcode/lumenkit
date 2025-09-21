@@ -1,0 +1,40 @@
+{
+	"name": "repo",
+	"private": true,
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"scripts": {
+		"build": "turbo run build",
+		"dev": "turbo run dev",
+		"cli:dev": "turbo --filter=lumenkit dev",
+		"cli:start": "pnpm --filter=lumenkit start:dev",
+		"cli:build": "pnpm --filter=lumenkit build",
+		"www:dev": "turbo -- filter=www dev",
+		"www:start": "turbo -- filter=www start",
+		"www:build": "turbo -- filter=www build",
+		"check": "biome check",
+		"check:write": "biome check --write .",
+		"check-types": "turbo run check-types",
+		"clean": "turbo run clean",
+		"cs": "changeset",
+		"cs:version": "changeset version",
+		"release": "pnpm build && changeset publish"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.2.4",
+		"@changesets/cli": "^2.29.7",
+		"@commitlint/cli": "^19.8.1",
+		"@commitlint/config-conventional": "^19.8.1",
+		"@commitlint/types": "^19.8.1",
+		"changesets": "^1.0.2",
+		"husky": "^9.1.7",
+		"turbo": "^2.5.6",
+		"typescript": "5.9.2"
+	},
+	"packageManager": "pnpm@10.0.0",
+	"engines": {
+		"node": ">=20"
+	}
+}
